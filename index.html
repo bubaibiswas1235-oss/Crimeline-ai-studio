@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crimeline AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d18;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#111827;
+ border-bottom:1px solid #263247;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:19px;font-weight:bold;color:#facc15}
+.tag{font-size:11px;color:#9ca3af}
+main{max-width:650px;margin:auto;padding:20px}
+h1{text-align:center;font-size:27px;margin-top:25px}
+.sub{text-align:center;color:#9ca3af;font-size:14px;margin-bottom:28px}
+.card{
+ background:#151d2e;border:1px solid #29364d;
+ border-radius:15px;padding:18px;margin-bottom:18px;
+}
+.label{font-weight:bold;margin-bottom:12px;display:block}
+.upload{
+ border:2px dashed #64748b;border-radius:12px;
+ padding:30px 12px;text-align:center;cursor:pointer;
+ color:#cbd5e1;
+}
+.upload input{display:none}
+.upload-icon{font-size:35px;margin-bottom:10px}
+#preview{
+ display:none;width:100%;max-height:350px;
+ object-fit:contain;margin-top:15px;border-radius:10px;
+}
+textarea,select{
+ width:100%;background:#0d1423;color:white;
+ border:1px solid #39465c;border-radius:9px;
+ padding:13px;font-size:15px;outline:none;
+}
+textarea{height:115px;resize:vertical}
+select{margin-top:8px}
+button{
+ width:100%;border:0;border-radius:10px;
+ padding:16px;background:#facc15;color:#111827;
+ font-size:16px;font-weight:bold;cursor:pointer;
+}
+button:active{opacity:.8}
+#status{
+ display:none;margin-top:15px;padding:13px;
+ background:#263247;border-radius:10px;
+ color:#facc15;line-height:1.5;font-size:13px;
+}
+footer{text-align:center;color:#64748b;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">CRIMELINE AI STUDIO</div>
+ <div class="tag">AI VIDEO CREATOR</div>
+</header>
+
+<main>
+ <h1>Image to Video AI</h1>
+ <p class="sub">Turn your images into cinematic videos</p>
+
+ <div class="card">
+  <span class="label">1. Upload Your Image</span>
+  <label class="upload">
+   <div class="upload-icon">📸</div>
+   <strong>Choose Image</strong>
+   <p>Upload JPG, PNG or WEBP</p>
+   <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp">
+  </label>
+  <img id="preview" alt="Image preview">
+ </div>
+
+ <div class="card">
+  <span class="label">2. Animation Prompt</span>
+  <textarea id="prompt" placeholder="Describe how you want your image to move..."></textarea>
+ </div>
+
+ <div class="card">
+  <span class="label">3. Video Settings</span>
+  <label>Aspect Ratio</label>
+  <select id="ratio">
+   <option value="16:9">16:9 Landscape</option>
+   <option value="9:16">9:16 Portrait</option>
+  </select>
+  <br><br>
+  <label>Video Duration</label>
+  <select id="duration">
+   <option value="5">5 Seconds</option>
+   <option value="8">8 Seconds</option>
+  </select>
+ </div>
+
+ <div class="card">
+  <button onclick="generateVideo()">✨ GENERATE VIDEO</button>
+  <div id="status"></div>
+ </div>
+</main>
+
+<footer>
+ Crimeline AI Studio · Powered by AI
+</footer>
+
+<script>
+const imageInput=document.getElementById("imageInput");
+const preview=document.getElementById("preview");
+
+imageInput.addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Please select an image.");
+  return;
+ }
+
+ preview.src=URL.createObjectURL(file);
+ preview.style.display="block";
+});
+
+function generateVideo(){
+ const file=imageInput.files[0];
+ const prompt=document.getElementById("prompt").value.trim();
+ const status=document.getElementById("status");
+
+ status.style.display="block";
+
+ if(!file){
+  status.textContent="Please upload an image first.";
+  return;
+ }
+ if(!prompt){
+  status.textContent="Please enter an animation prompt.";
+  return;
+ }
+
+ status.textContent="Your image and prompt are ready. Google Veo API backend is not connected yet. Video generation will be enabled after backend setup.";
+}
+</script>
+
+</body>
+</html>
